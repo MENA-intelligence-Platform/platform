@@ -1,0 +1,138 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+{# ── Table of Contents ─────────────────────────────────────── #}
+<section>
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><span class="toc-title">Executive Summary</span><span class="toc-page">3</span></li>
+    <li><span class="toc-title">1. Financial Inclusion Landscape</span><span class="toc-page">4</span></li>
+    <li><span class="toc-title">2. Banking &amp; Account Ownership</span><span class="toc-page">7</span></li>
+    <li><span class="toc-title">3. Mobile Money &amp; Digital Payments</span><span class="toc-page">12</span></li>
+    <li><span class="toc-title">4. Savings &amp; Credit Behavior</span><span class="toc-page">17</span></li>
+    <li><span class="toc-title">5. Gender &amp; Income Gaps</span><span class="toc-page">21</span></li>
+    <li><span class="toc-title">6. MENA Benchmark Comparison</span><span class="toc-page">25</span></li>
+    <li><span class="toc-title">7. Key Implications for Fintechs</span><span class="toc-page">29</span></li>
+    <li><span class="toc-title">Sources &amp; Methodology</span><span class="toc-page">33</span></li>
+  </ul>
+</section>
+
+{# ── Executive Summary ─────────────────────────────────────── #}
+<section class="page-break">
+  <h2>Executive Summary</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.banking_access_rate * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Account Ownership</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.mobile_money_rate * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Mobile Money Usage</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.gender_gap_pp * 100) | round(1) | default('–') }}pp</div>
+      <div class="stat-label">Gender Gap (pp)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.q1_access_rate * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Bottom Quintile Access</div>
+    </div>
+  </div>
+
+  <div class="callout callout-gold avoid-break">
+    <strong>Bottom line:</strong> {{ executive_summary }}
+  </div>
+</section>
+
+{# ── 1. Landscape ──────────────────────────────────────────── #}
+<section class="page-break">
+  <h2>1. Financial Inclusion Landscape</h2>
+  {% if sections.landscape %}
+  <p>{{ sections.landscape }}</p>
+  {% endif %}
+</section>
+
+{# ── 2. Banking ────────────────────────────────────────────── #}
+<section class="page-break">
+  <h2>2. Banking &amp; Account Ownership</h2>
+  {% if sections.banking %}
+  <p>{{ sections.banking }}</p>
+  {% endif %}
+  {% if charts.banking_by_income %}
+  <div class="chart-container avoid-break">
+    <h3>Account Ownership by Income Quintile</h3>
+    {{ charts.banking_by_income | safe }}
+    <p class="chart-caption">Source: [1] Global Findex 2021.</p>
+  </div>
+  {% endif %}
+</section>
+
+{# ── 3. Mobile Money ───────────────────────────────────────── #}
+<section class="page-break">
+  <h2>3. Mobile Money &amp; Digital Payments</h2>
+  {% if sections.mobile_money %}
+  <p>{{ sections.mobile_money }}</p>
+  {% endif %}
+  {% if charts.mobile_money_gender %}
+  <div class="chart-container avoid-break">
+    <h3>Mobile Money Usage — Male vs Female</h3>
+    {{ charts.mobile_money_gender | safe }}
+    <p class="chart-caption">Source: [1] Global Findex 2021.</p>
+  </div>
+  {% endif %}
+</section>
+
+{# ── 4. Savings & Credit ───────────────────────────────────── #}
+<section class="page-break">
+  <h2>4. Savings &amp; Credit Behavior</h2>
+  {% if sections.savings %}
+  <p>{{ sections.savings }}</p>
+  {% endif %}
+</section>
+
+{# ── 5. Gender & Income Gaps ───────────────────────────────── #}
+<section class="page-break">
+  <h2>5. Gender &amp; Income Gaps</h2>
+  {% if sections.gender_income %}
+  <p>{{ sections.gender_income }}</p>
+  {% endif %}
+  {% if charts.gender_income_heatmap %}
+  <div class="chart-container avoid-break">
+    <h3>Financial Inclusion by Gender × Income Quintile</h3>
+    {{ charts.gender_income_heatmap | safe }}
+  </div>
+  {% endif %}
+</section>
+
+{# ── 6. MENA Benchmark ─────────────────────────────────────── #}
+<section class="page-break">
+  <h2>6. MENA Benchmark Comparison</h2>
+  {% if sections.benchmark %}
+  <p>{{ sections.benchmark }}</p>
+  {% endif %}
+  {% if charts.mena_comparison %}
+  <div class="chart-container avoid-break">
+    <h3>Account Ownership — MENA Peers</h3>
+    {{ charts.mena_comparison | safe }}
+  </div>
+  {% endif %}
+</section>
+
+{# ── 7. Fintech Implications ───────────────────────────────── #}
+<section class="page-break">
+  <h2>7. Key Implications for Fintechs</h2>
+  {% if sections.implications %}
+  <p>{{ sections.implications }}</p>
+  {% endif %}
+  {% if key_takeaways %}
+  <ul style="margin-left:5mm;">
+    {% for t in key_takeaways %}
+    <li style="margin-bottom:2mm;">{{ t }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+{% endblock %}

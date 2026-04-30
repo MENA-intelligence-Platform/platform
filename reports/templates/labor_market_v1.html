@@ -1,0 +1,135 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+{# ── Table of Contents ─────────────────────────────────────── #}
+<section>
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><span class="toc-title">Executive Summary</span><span class="toc-page">3</span></li>
+    <li><span class="toc-title">1. Labor Market Overview</span><span class="toc-page">4</span></li>
+    <li><span class="toc-title">2. Employment &amp; Unemployment</span><span class="toc-page">7</span></li>
+    <li><span class="toc-title">3. Labor Force Participation by Gender &amp; Age</span><span class="toc-page">11</span></li>
+    <li><span class="toc-title">4. Informal Sector</span><span class="toc-page">16</span></li>
+    <li><span class="toc-title">5. Youth Employment</span><span class="toc-page">19</span></li>
+    <li><span class="toc-title">6. Sector Breakdown</span><span class="toc-page">22</span></li>
+    <li><span class="toc-title">7. Key Implications</span><span class="toc-page">27</span></li>
+    <li><span class="toc-title">Sources &amp; Methodology</span><span class="toc-page">30</span></li>
+  </ul>
+</section>
+
+{# ── Executive Summary ─────────────────────────────────────── #}
+<section class="page-break">
+  <h2>Executive Summary</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.employment_rate * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Employment Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.unemployment_rate * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Unemployment Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.female_lfp * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Female LFP Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.youth_unemployment * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Youth Unemployment (15–24)</div>
+    </div>
+  </div>
+
+  <div class="callout callout-gold avoid-break">
+    <strong>Bottom line:</strong>
+    {{ executive_summary }}
+  </div>
+</section>
+
+{# ── 1. Labor Market Overview ──────────────────────────────── #}
+<section class="page-break">
+  <h2>1. Labor Market Overview</h2>
+  {% if sections.overview %}
+  <p>{{ sections.overview }}</p>
+  {% endif %}
+</section>
+
+{# ── 2. Employment & Unemployment ──────────────────────────── #}
+<section class="page-break">
+  <h2>2. Employment &amp; Unemployment</h2>
+
+  {% if sections.employment %}
+  <p>{{ sections.employment }}</p>
+  {% endif %}
+
+  {% if charts.employment_rate_by_age %}
+  <div class="chart-container avoid-break">
+    <h3>Employment Rate by Age Group</h3>
+    {{ charts.employment_rate_by_age | safe }}
+    <p class="chart-caption">Source: [1]. n={{ sample_sizes.employment | default('—') }}.</p>
+  </div>
+  {% endif %}
+</section>
+
+{# ── 3. LFP by Gender & Age ────────────────────────────────── #}
+<section class="page-break">
+  <h2>3. Labor Force Participation by Gender &amp; Age</h2>
+
+  {% if sections.lfp %}
+  <p>{{ sections.lfp }}</p>
+  {% endif %}
+
+  {% if charts.lfp_gender_age %}
+  <div class="chart-container avoid-break">
+    <h3>LFP Rate — Male vs Female by Age Group</h3>
+    {{ charts.lfp_gender_age | safe }}
+    <p class="chart-caption">Source: [1].</p>
+  </div>
+  {% endif %}
+</section>
+
+{# ── 4. Informal Sector ────────────────────────────────────── #}
+<section class="page-break">
+  <h2>4. Informal Sector</h2>
+
+  {% if sections.informal %}
+  <p>{{ sections.informal }}</p>
+  {% endif %}
+</section>
+
+{# ── 5. Youth Employment ───────────────────────────────────── #}
+<section class="page-break">
+  <h2>5. Youth Employment</h2>
+
+  {% if sections.youth %}
+  <p>{{ sections.youth }}</p>
+  {% endif %}
+</section>
+
+{# ── 6. Sector Breakdown ───────────────────────────────────── #}
+<section class="page-break">
+  <h2>6. Sector Breakdown</h2>
+
+  {% if sections.sectors %}
+  <p>{{ sections.sectors }}</p>
+  {% endif %}
+
+  {% if charts.employment_by_sector %}
+  <div class="chart-container avoid-break">
+    <h3>Employment by Sector</h3>
+    {{ charts.employment_by_sector | safe }}
+  </div>
+  {% endif %}
+</section>
+
+{# ── 7. Key Implications ───────────────────────────────────── #}
+<section class="page-break">
+  <h2>7. Key Implications</h2>
+
+  {% if sections.implications %}
+  <p>{{ sections.implications }}</p>
+  {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+[project]
+name = "report-generator"
+version = "0.1.0"
+description = "Maghreb Insights — PDF report generation"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "weasyprint>=62.0",
+    "jinja2>=3.1",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "anthropic>=0.30",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "structlog>=24.1",
+    "pillow>=10.0",
+    "data-pipeline",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "types-PyYAML",
+]
+
+[tool.uv.sources]
+data-pipeline = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

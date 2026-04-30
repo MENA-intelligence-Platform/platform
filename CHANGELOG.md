@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning: [S
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-04-30
+### Added
+- `packages/report-generator` — full PDF report generation package
+- `brand.py` — color tokens (navy, gold), typography, chart palette, MATPLOTLIB_SEED
+- `charts.py` — bar_horizontal, column_stacked, line_with_band, donut, heatmap_segment, choropleth_country — all SVG, all deterministic via svg.hashsalt
+- `engine.py` — Jinja2 template engine → HTML → WeasyPrint PDF, sample mode (8-page cap + watermark)
+- `narrate.py` — LLM narrative generation via Claude claude-sonnet-4-6, content-hash cache for determinism
+- Jinja2 templates: `_base.html` (A4, page numbers, watermark, source citations, CTA), `consumer_spending_v1.html`, `labor_market_v1.html`, `digital_financial_inclusion_v1.html`
+- 15 tests, 73.6% coverage (exceeds 60% gate)
+
 ## [0.2.0] - 2026-04-30
 ### Added
 - `packages/data-pipeline` — full data ingestion and indicator computation package

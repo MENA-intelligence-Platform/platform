@@ -1,0 +1,252 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+{# ── Table of Contents ─────────────────────────────────────── #}
+<section>
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><span class="toc-title">Executive Summary</span><span class="toc-page">3</span></li>
+    <li><span class="toc-title">1. Country Overview &amp; Macro Context</span><span class="toc-page">4</span></li>
+    <li><span class="toc-title">2. Demographics &amp; Household Profile</span><span class="toc-page">6</span></li>
+    <li><span class="toc-title">3. Income Distribution</span><span class="toc-page">9</span></li>
+    <li><span class="toc-title">4. Household Spending — Aggregate</span><span class="toc-page">13</span></li>
+    <li><span class="toc-title">5. Spending by Category</span><span class="toc-page">16</span></li>
+    <li><span class="toc-title">6. Regional Breakdowns</span><span class="toc-page">22</span></li>
+    <li><span class="toc-title">7. Digital Readiness &amp; Financial Inclusion</span><span class="toc-page">27</span></li>
+    <li><span class="toc-title">8. Key Implications for Market Entrants</span><span class="toc-page">33</span></li>
+    <li><span class="toc-title">Sources &amp; Methodology</span><span class="toc-page">36</span></li>
+  </ul>
+</section>
+
+{# ── Executive Summary ─────────────────────────────────────── #}
+<section class="page-break">
+  <h2>Executive Summary</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ kpis.median_household_income_usd | default('–') }}</div>
+      <div class="stat-label">Median HH Income (USD/yr)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.food_share * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Food Spending Share</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.banking_access_rate * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Financial Account Ownership</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ (kpis.mobile_money_rate * 100) | round(1) | default('–') }}%</div>
+      <div class="stat-label">Mobile Money Usage</div>
+    </div>
+  </div>
+
+  <div class="callout callout-gold avoid-break">
+    <strong>Bottom line:</strong>
+    {{ executive_summary }}
+  </div>
+</section>
+
+{# ── 1. Country Overview ───────────────────────────────────── #}
+<section class="page-break">
+  <h2>1. Country Overview &amp; Macro Context</h2>
+
+  {% if sections.country_overview %}
+  <p>{{ sections.country_overview }}</p>
+  {% endif %}
+
+  {% if charts.macro_context %}
+  <div class="chart-container avoid-break">
+    {{ charts.macro_context | safe }}
+  </div>
+  {% endif %}
+</section>
+
+{# ── 2. Demographics ───────────────────────────────────────── #}
+<section class="page-break">
+  <h2>2. Demographics &amp; Household Profile</h2>
+
+  {% if sections.demographics %}
+  <p>{{ sections.demographics }}</p>
+  {% endif %}
+
+  {% if charts.household_size %}
+  <div class="chart-container avoid-break">
+    <h3>Average Household Size by Region</h3>
+    {{ charts.household_size | safe }}
+  </div>
+  {% endif %}
+
+  {% if charts.urban_rural %}
+  <div class="chart-container avoid-break">
+    <h3>Urban vs Rural Population Distribution</h3>
+    {{ charts.urban_rural | safe }}
+  </div>
+  {% endif %}
+</section>
+
+{# ── 3. Income Distribution ────────────────────────────────── #}
+<section class="page-break">
+  <h2>3. Income Distribution</h2>
+
+  {% if sections.income_distribution %}
+  <p>{{ sections.income_distribution }}</p>
+  {% endif %}
+
+  {% if charts.income_deciles %}
+  <div class="chart-container avoid-break">
+    <h3>Mean Household Income by Decile</h3>
+    {{ charts.income_deciles | safe }}
+    <p class="chart-caption">Weighted estimates. Source: [1].</p>
+  </div>
+  {% endif %}
+
+  {% if charts.gini %}
+  <div class="chart-container avoid-break">
+    <h3>Income Inequality Indicators</h3>
+    {{ charts.gini | safe }}
+  </div>
+  {% endif %}
+
+  <div class="callout avoid-break">
+    <strong>Targeting implication:</strong> {{ sections.income_targeting_implication | default('Data pending.') }}
+  </div>
+</section>
+
+{# ── 4. Household Spending — Aggregate ────────────────────── #}
+<section class="page-break">
+  <h2>4. Household Spending — Aggregate</h2>
+
+  {% if sections.spending_aggregate %}
+  <p>{{ sections.spending_aggregate }}</p>
+  {% endif %}
+
+  {% if charts.total_spending_by_quintile %}
+  <div class="chart-container avoid-break">
+    <h3>Total Household Expenditure by Income Quintile</h3>
+    {{ charts.total_spending_by_quintile | safe }}
+    <p class="chart-caption">Weighted mean annual household expenditure (USD). Source: [1].</p>
+  </div>
+  {% endif %}
+</section>
+
+{# ── 5. Spending by Category ───────────────────────────────── #}
+<section class="page-break">
+  <h2>5. Spending by Category</h2>
+
+  {% if sections.spending_categories %}
+  <p>{{ sections.spending_categories }}</p>
+  {% endif %}
+
+  {% if charts.spending_shares %}
+  <div class="chart-container avoid-break">
+    <h3>Budget Shares by Expenditure Category</h3>
+    {{ charts.spending_shares | safe }}
+    <p class="chart-caption">Weighted mean share of total household expenditure. n={{ sample_sizes.spending_shares | default('—') }}. Source: [1].</p>
+  </div>
+  {% endif %}
+
+  {% if charts.food_subcategories %}
+  <div class="chart-container avoid-break">
+    <h3>Food &amp; Beverage Sub-categories</h3>
+    {{ charts.food_subcategories | safe }}
+  </div>
+  {% endif %}
+
+  {% if sections.discretionary_spending %}
+  <h3>Discretionary Spending Trends</h3>
+  <p>{{ sections.discretionary_spending }}</p>
+  {% endif %}
+</section>
+
+{# ── 6. Regional Breakdowns ────────────────────────────────── #}
+<section class="page-break">
+  <h2>6. Regional Breakdowns</h2>
+
+  {% if sections.regional %}
+  <p>{{ sections.regional }}</p>
+  {% endif %}
+
+  {% if charts.spending_by_region %}
+  <div class="chart-container avoid-break">
+    <h3>Food Spending Share by Region</h3>
+    {{ charts.spending_by_region | safe }}
+    <p class="chart-caption">Source: [1].</p>
+  </div>
+  {% endif %}
+
+  {% if regional_table %}
+  <div class="avoid-break">
+    <h3>Key Indicators by Region</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Median HH Income (USD)</th>
+          <th>Food Share (%)</th>
+          <th>Banking Access (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in regional_table %}
+        <tr>
+          <td>{{ row.region }}</td>
+          <td>{{ row.median_income | default('–') }}</td>
+          <td>{{ (row.food_share * 100) | round(1) | default('–') }}%</td>
+          <td>{{ (row.banking_access * 100) | round(1) | default('–') }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+
+{# ── 7. Digital Readiness & Financial Inclusion ────────────── #}
+<section class="page-break">
+  <h2>7. Digital Readiness &amp; Financial Inclusion</h2>
+
+  {% if sections.digital_financial %}
+  <p>{{ sections.digital_financial }}</p>
+  {% endif %}
+
+  {% if charts.banking_access_by_gender %}
+  <div class="chart-container avoid-break">
+    <h3>Financial Account Ownership by Gender</h3>
+    {{ charts.banking_access_by_gender | safe }}
+    <p class="chart-caption">Source: [2] Global Findex 2021.</p>
+  </div>
+  {% endif %}
+
+  {% if charts.mobile_money_by_income %}
+  <div class="chart-container avoid-break">
+    <h3>Mobile Money Usage by Income Quintile</h3>
+    {{ charts.mobile_money_by_income | safe }}
+    <p class="chart-caption">Source: [2] Global Findex 2021.</p>
+  </div>
+  {% endif %}
+
+  <div class="callout callout-blue avoid-break">
+    <strong>Fintech opportunity:</strong> {{ sections.fintech_opportunity | default('Data pending.') }}
+  </div>
+</section>
+
+{# ── 8. Key Implications ───────────────────────────────────── #}
+<section class="page-break">
+  <h2>8. Key Implications for Market Entrants</h2>
+
+  {% if sections.implications %}
+  <p>{{ sections.implications }}</p>
+  {% endif %}
+
+  {% if key_takeaways %}
+  <ul style="margin-left:5mm;">
+    {% for takeaway in key_takeaways %}
+    <li style="margin-bottom:2mm;">{{ takeaway }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+{% endblock %}
