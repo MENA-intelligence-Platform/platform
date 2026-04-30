@@ -5,6 +5,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning: [S
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-04-30
+### Added
+- `packages/api` — FastAPI + arq orchestration layer
+- `config.py` — pydantic-settings with all env vars
+- `models.py` — users, orders, subscriptions, report_versions, downloads, leads
+- `middleware/auth.py` — Supabase JWT verification, admin role check
+- `routers/reports.py` — GET /reports, GET /reports/:slug, GET /reports/:id/download, GET /reports/:id/preview, POST /reports/generate (admin)
+- `routers/leads.py` — POST /leads (rate-limited 5/min)
+- `routers/webhooks.py` — POST /webhooks/stripe (signature verification, checkout.session.completed, subscription lifecycle)
+- `workers/tasks.py` — arq generate_report_task
+- `main.py` — CORS, rate limiting, request logging, /healthz, /readyz
+- 10 tests, 75.3% coverage
+
 ## [0.3.0] - 2026-04-30
 ### Added
 - `packages/report-generator` — full PDF report generation package
