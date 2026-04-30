@@ -1,35 +1,35 @@
 {
   "version": "0.1.0",
   "current_phase": "phase_0_bootstrap",
-  "current_task": "task_0.3_write_licenses",
+  "current_task": "task_0.1_push_to_github",
   "completed_tasks": [
-    "task_0.1_init_git",
-    "task_0.2_create_state_files"
+    "task_0.1_init_git_local",
+    "task_0.2_create_state_files",
+    "task_0.3_write_licenses",
+    "task_0.4_pnpm_uv_workspaces",
+    "task_0.5_env_example",
+    "task_0.6_docker_compose",
+    "task_0.7_github_actions",
+    "task_0.8_readme",
+    "task_0.9_tag_v0.1.0"
   ],
   "blockers": [
     {
       "id": "B-001",
       "task": "task_0.1_push_to_github",
-      "description": "gh CLI not installed at session start",
-      "what_you_need": "gh CLI installed and authenticated",
-      "workaround_used": "Installing gh CLI via winget in background; git repo initialized locally"
-    },
-    {
-      "id": "B-002",
-      "task": "phase_0_general",
-      "description": "Python not found in PATH",
-      "what_you_need": "Python 3.11+ installed",
-      "workaround_used": "uv is available (v0.11.7); uv will manage Python automatically via 'uv python install'"
+      "description": "gh CLI not authenticated — needs interactive `gh auth login`",
+      "what_you_need": "Operator runs: gh auth login  (then: gh auth login --with-token or browser flow)",
+      "workaround_used": "All Phase 0 work committed locally at 45d3ed9, tagged v0.1.0. Waiting for auth before push."
     },
     {
       "id": "B-003",
       "task": "phase_0_general",
-      "description": "Node.js / pnpm not installed",
+      "description": "Node.js / pnpm not installed — needed for Phase 4 web scaffold",
       "what_you_need": "Node 20+ and pnpm 9",
-      "workaround_used": "Will install via winget in Phase 0 setup"
+      "workaround_used": "Not blocking Phase 1 or 2. Will install before Phase 4."
     }
   ],
-  "last_session_ended": "2026-04-29T23:00:00Z",
-  "next_action": "Write LICENSE + LICENSE-COMMERCIAL.md, then .env.example and docker-compose.yml",
+  "last_session_ended": "2026-04-29T23:59:00Z",
+  "next_action": "Operator authenticates gh CLI, then: gh repo create + push. Then resume Phase 1 Task 1.1.",
   "credits_warning": false
 }
