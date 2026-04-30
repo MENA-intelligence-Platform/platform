@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth *)",
+      "Bash(gh api *)",
+      "PowerShell(gh *)",
+      "Bash(git --version)",
+      "Bash(pnpm --version)",
+      "Bash(uv --version)",
+      "PowerShell(pnpm *)",
+      "PowerShell(winget *)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(uv python *)",
+      "Bash(git add *)"
+    ]
+  }
+}

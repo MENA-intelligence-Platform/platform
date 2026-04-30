@@ -1,0 +1,57 @@
+schema_version: 1
+
+reports:
+  - id: tn_consumer_spending_2024
+    slug: tunisia-consumer-spending-financial-inclusion-2024
+    title: "Tunisia Consumer Spending & Financial Inclusion 2024"
+    country: tunisia
+    sector: consumer
+    template: consumer_spending_v1
+    year: 2024
+    status: pending_data
+    live_template_version: v1
+    price_usd: 799
+    page_count_target: 60
+    datasets_used:
+      - tn_hbs_2021
+      - tn_findex_2021
+    description: >
+      Comprehensive analysis of Tunisian household spending patterns, income distribution,
+      financial inclusion rates, and digital payment adoption. Covers 8 governorates,
+      urban/rural splits, and income decile breakdowns.
+    note: "Illustrative pending NADA data access. Cover will state: ILLUSTRATIVE — pending data access."
+
+  - id: tn_labor_market_2024
+    slug: tunisia-labor-market-2024
+    title: "Tunisia Labor Market Intelligence 2024"
+    country: tunisia
+    sector: labor
+    template: labor_market_v1
+    year: 2024
+    status: pending
+    live_template_version: v1
+    price_usd: 799
+    page_count_target: 55
+    datasets_used:
+      - tn_lfs_2022
+    description: >
+      Employment rates, labor force participation by gender/age, informal sector size,
+      youth unemployment, and sector-level hiring trends in Tunisia.
+
+  - id: tn_digital_financial_2024
+    slug: tunisia-digital-financial-inclusion-2024
+    title: "Tunisia Digital Financial Inclusion 2024"
+    country: tunisia
+    sector: fintech
+    template: digital_financial_inclusion_v1
+    year: 2024
+    status: pending
+    live_template_version: v1
+    price_usd: 799
+    page_count_target: 50
+    datasets_used:
+      - tn_findex_2021
+      - tn_hbs_2021
+    description: >
+      Banking penetration, mobile money adoption, digital payment usage, savings
+      and credit behavior among Tunisian households. Benchmarked against MENA peers.

@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-04-29
+### Added
+- Repository structure and monorepo scaffold (pnpm + uv workspaces)
+- BUILD_MANIFEST.md — project contract and phase plan
+- BUILD_STATE.json — machine-readable progress tracker
+- BUILD_LOG.md — session diary
+- DECISIONS.md — architecture decision records
+- LICENSE (MIT) — open source engine license
+- LICENSE-COMMERCIAL.md — commercial license for reports and hosted service
+- .env.example — all required environment variables annotated
+- docker-compose.yml — postgres, redis, mailhog, minio for local dev
+- .github/workflows/ci.yml — lint + test on PR and main push
+- .github/workflows/release.yml — GitHub Release from CHANGELOG on tag push
+- .github/workflows/deploy-web.yml — Vercel deployment
+- .github/workflows/deploy-api.yml — Railway deployment
+- .github/dependabot.yml — weekly dependency updates
+- .github/workflows/codeql.yml — security scanning
+- .github/ISSUE_TEMPLATE/ — bug, feature, dataset templates
+- .github/PULL_REQUEST_TEMPLATE.md
+- SECURITY.md, CONTRIBUTING.md, SECRETS_REQUIRED.md
+- README.md — public-facing quickstart
+- LAUNCH.md — pre-launch checklist placeholder
+
+[Unreleased]: https://github.com/MENA-intelligence-Platform/platform/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/MENA-intelligence-Platform/platform/releases/tag/v0.1.0

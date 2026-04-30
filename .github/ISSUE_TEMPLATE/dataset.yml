@@ -1,0 +1,18 @@
+name: New dataset adapter
+description: Request or contribute support for a new microdata source
+labels: [dataset, enhancement]
+body:
+  - type: input
+    attributes: { label: Country }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Dataset name (e.g. HBS, LFS, Findex)" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Years available }
+  - type: input
+    attributes: { label: NADA catalog URL or source }
+  - type: dropdown
+    attributes:
+      label: Access type
+      options: [open, registration-required, application-required, restricted]

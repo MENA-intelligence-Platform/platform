@@ -1,0 +1,32 @@
+[project]
+name = "maghreb-insights"
+version = "0.1.0"
+description = "MENA market intelligence platform engine"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.uv.workspace]
+members = [
+  "packages/data-pipeline",
+  "packages/report-generator",
+  "packages/api",
+  "packages/cli",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.isort]
+known-first-party = ["data_pipeline", "report_generator", "api", "cli"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["packages"]
+addopts = "-v --tb=short"

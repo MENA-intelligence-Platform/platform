@@ -1,0 +1,18 @@
+{
+  "name": "maghreb-insights-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MENA market intelligence platform monorepo",
+  "scripts": {
+    "dev": "pnpm --filter @mi/web dev",
+    "build": "pnpm --filter @mi/web build",
+    "lint": "pnpm --filter @mi/web lint",
+    "typecheck": "pnpm --filter @mi/web typecheck",
+    "test": "pnpm --filter @mi/web test"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

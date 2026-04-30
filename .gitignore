@@ -1,0 +1,65 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.uv/
+dist/
+build/
+*.egg
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Node
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Data (gitignored — raw microdata and processed outputs can be large)
+data/raw/
+data/processed/
+data/reports/
+
+# Reports (generated outputs are commercial — not in repo)
+reports/samples/*.pdf
+reports/samples/*.png
+
+# Secrets
+*.pem
+*.key
+*.p12
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+
+# Build artifacts
+*.whl
+*.tar.gz
+RELEASE_NOTES.md
+.claude/

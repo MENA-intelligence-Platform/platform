@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Buy a report
+    url: https://maghrebinsights.co/reports
+    about: Looking for MENA market data? Browse our catalog.
+  - name: Custom research inquiry
+    url: https://maghrebinsights.co/contact
+    about: Need a custom country/sector cut? Get in touch.
+  - name: Discussions
+    url: https://github.com/MENA-intelligence-Platform/platform/discussions
+    about: Questions, ideas, or general talk

@@ -1,0 +1,203 @@
+schema_version: 1
+
+countries:
+  - id: tunisia
+    name: Tunisia
+    iso2: TN
+    timezone: Africa/Tunis
+    currency: TND
+    datasets:
+      - dataset_id: tn_hbs_2021
+        name: Household Budget Survey 2021
+        type: HBS
+        source: INS Tunisia / World Bank NADA
+        nada_catalog_id: TUN_2021_HBS_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog/4815
+        access_type: registration-required
+        file_format: SPSS (.sav)
+        years: [2021]
+        key_indicators:
+          - household_income
+          - household_expenditure
+          - spending_by_category
+          - income_deciles
+          - regional_breakdown
+        notes: "Primary source for Tunisia Consumer Spending report"
+
+      - dataset_id: tn_lfs_2022
+        name: Labour Force Survey 2022
+        type: LFS
+        source: INS Tunisia / World Bank NADA
+        nada_catalog_id: TUN_2022_LFS_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog
+        access_type: registration-required
+        file_format: SPSS (.sav)
+        years: [2022]
+        key_indicators:
+          - employment_rate
+          - unemployment_rate
+          - lfp_by_gender_age
+          - informal_employment
+          - youth_unemployment
+
+      - dataset_id: tn_findex_2021
+        name: Global Findex 2021
+        type: Findex
+        source: World Bank
+        nada_catalog_id: WLD_2021_FINDEX_v02
+        source_url: https://microdata.worldbank.org/index.php/catalog/4607
+        access_type: open
+        file_format: CSV / Stata (.dta)
+        years: [2021]
+        key_indicators:
+          - banking_access
+          - mobile_money_usage
+          - digital_payments
+          - savings_behavior
+          - credit_access
+
+  - id: morocco
+    name: Morocco
+    iso2: MA
+    timezone: Africa/Casablanca
+    currency: MAD
+    datasets:
+      - dataset_id: ma_encdm_2019
+        name: Enquête Nationale sur la Consommation et les Dépenses des Ménages 2019
+        type: HBS
+        source: HCP Morocco / World Bank NADA
+        nada_catalog_id: MAR_2019_ENCDM_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog
+        access_type: application-required
+        file_format: SPSS (.sav)
+        years: [2019]
+        key_indicators:
+          - household_expenditure
+          - spending_by_category
+          - income_quintiles
+          - urban_rural_split
+
+      - dataset_id: ma_lfs_2022
+        name: Labour Force Survey 2022
+        type: LFS
+        source: HCP Morocco
+        nada_catalog_id: MAR_2022_LFS_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog
+        access_type: registration-required
+        file_format: SPSS (.sav)
+        years: [2022]
+        key_indicators:
+          - employment_rate
+          - unemployment_rate
+          - lfp_by_gender_age
+
+      - dataset_id: ma_findex_2021
+        name: Global Findex 2021 — Morocco
+        type: Findex
+        source: World Bank
+        nada_catalog_id: WLD_2021_FINDEX_v02
+        source_url: https://microdata.worldbank.org/index.php/catalog/4607
+        access_type: open
+        file_format: CSV
+        years: [2021]
+        key_indicators:
+          - banking_access
+          - mobile_money_usage
+          - digital_payments
+
+  - id: egypt
+    name: Egypt
+    iso2: EG
+    timezone: Africa/Cairo
+    currency: EGP
+    datasets:
+      - dataset_id: eg_hiecs_2019
+        name: Household Income, Expenditure and Consumption Survey 2019/20
+        type: HBS
+        source: CAPMAS Egypt / World Bank NADA
+        nada_catalog_id: EGY_2019_HIECS_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog
+        access_type: application-required
+        file_format: SPSS (.sav)
+        years: [2019, 2020]
+        key_indicators:
+          - household_income
+          - household_expenditure
+          - spending_by_category
+          - income_deciles
+
+      - dataset_id: eg_lfs_2022
+        name: Labour Force Survey 2022
+        type: LFS
+        source: CAPMAS Egypt
+        nada_catalog_id: EGY_2022_LFS_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog
+        access_type: registration-required
+        file_format: SPSS (.sav)
+        years: [2022]
+        key_indicators:
+          - employment_rate
+          - unemployment_rate
+          - lfp_by_gender_age
+
+      - dataset_id: eg_findex_2021
+        name: Global Findex 2021 — Egypt
+        type: Findex
+        source: World Bank
+        nada_catalog_id: WLD_2021_FINDEX_v02
+        source_url: https://microdata.worldbank.org/index.php/catalog/4607
+        access_type: open
+        file_format: CSV
+        years: [2021]
+        key_indicators:
+          - banking_access
+          - mobile_money_usage
+          - digital_payments
+
+  - id: jordan
+    name: Jordan
+    iso2: JO
+    timezone: Asia/Amman
+    currency: JOD
+    datasets:
+      - dataset_id: jo_heis_2017
+        name: Household Expenditure and Income Survey 2017/18
+        type: HBS
+        source: DOS Jordan / World Bank NADA
+        nada_catalog_id: JOR_2017_HEIS_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog
+        access_type: application-required
+        file_format: SPSS (.sav)
+        years: [2017, 2018]
+        key_indicators:
+          - household_income
+          - household_expenditure
+          - spending_by_category
+
+      - dataset_id: jo_lfs_2022
+        name: Labour Force Survey 2022
+        type: LFS
+        source: DOS Jordan
+        nada_catalog_id: JOR_2022_LFS_v01
+        source_url: https://microdata.worldbank.org/index.php/catalog
+        access_type: registration-required
+        file_format: SPSS (.sav)
+        years: [2022]
+        key_indicators:
+          - employment_rate
+          - unemployment_rate
+          - lfp_by_gender_age
+
+      - dataset_id: jo_findex_2021
+        name: Global Findex 2021 — Jordan
+        type: Findex
+        source: World Bank
+        nada_catalog_id: WLD_2021_FINDEX_v02
+        source_url: https://microdata.worldbank.org/index.php/catalog/4607
+        access_type: open
+        file_format: CSV
+        years: [2021]
+        key_indicators:
+          - banking_access
+          - mobile_money_usage
+          - digital_payments
