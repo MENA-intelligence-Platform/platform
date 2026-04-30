@@ -5,6 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning: [S
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-04-30
+### Added
+- `packages/data-pipeline` — full data ingestion and indicator computation package
+- SQLAlchemy 2.0 canonical schema: `sources`, `datasets`, `variables`, `indicators`
+- Alembic migration 001 — reversible DDL for all tables
+- `NadaClient` — World Bank NADA catalog API with retry backoff
+- DDI XML parser — namespace-aware, extracts variables/labels/value-labels/summary-stats
+- `HBSAdapter`, `LFSAdapter`, `FindexAdapter` — ingest SPSS/CSV/Stata → canonical DataFrame
+- `apply_disclosure(df, min_n=30)` — disclosure control utility
+- Six weighted indicator computations: income deciles, employment rate, LFP by gender×age, banking access, mobile money usage, spending shares
+- 43 tests, 76.6% coverage (exceeds 60% gate)
+
 ## [0.1.0] - 2026-04-29
 ### Added
 - Repository structure and monorepo scaffold (pnpm + uv workspaces)

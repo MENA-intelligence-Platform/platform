@@ -12,7 +12,15 @@
       "Bash(git init *)",
       "Bash(git config *)",
       "Bash(uv python *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git rm *)",
+      "Bash(echo \".claude/\")",
+      "Bash(git commit -m ' *)",
+      "Bash(git tag *)",
+      "PowerShell(gh auth *)",
+      "Bash(git commit *)",
+      "Bash(uv add *)",
+      "Bash(uv run *)"
     ]
   }
 }

@@ -24,3 +24,24 @@
   - B-003: Node.js/pnpm not yet installed (not blocking until Phase 4)
 - Ended at: task_0.1_push_to_github (waiting for gh auth)
 - Next action: Operator runs `gh auth login`, then next session pushes repo + runs GitHub setup, then Phase 1
+
+## Session 2026-04-30 00:00
+- Started at: Phase 1, Task 1.1 (data pipeline scaffold)
+- Completed:
+  - task_1.1: packages/data-pipeline/ scaffolded — pyproject.toml, uv workspace, ruff/mypy config
+  - task_1.2: SQLAlchemy 2.0 canonical schema — sources, datasets, variables, indicators tables
+  - task_1.3: Alembic init + migration 001_initial_schema.py (reversible DDL)
+  - task_1.4: data/registry.yaml already seeded in Phase 0 (TN/MA/EG/JO HBS+LFS+Findex)
+  - task_1.5: NadaClient — search_catalog, get_dataset_metadata, get_ddi, download_data, retry backoff
+  - task_1.6: DDI parser — lxml, namespace-aware, extracts var/label/type/universe/value_labels/sumStat
+  - task_1.7: HBSAdapter, LFSAdapter, FindexAdapter — ingest() → canonical DataFrame
+  - task_1.9: apply_disclosure(df, min_n=30) — nulls suppressed cells
+  - task_1.10: compute_income_deciles, compute_employment_rate, compute_lfp_by_gender_age, compute_banking_access, compute_mobile_money_usage, compute_spending_by_category — all weighted, all disclosure-controlled
+  - task_1.11: 43 tests, 76.6% coverage (passes 60% gate)
+  - task_1.12: Tagged v0.2.0 locally, CHANGELOG updated
+- Decisions made: (none new — all in prior session)
+- Blockers:
+  - B-001: gh CLI auth still needed before push
+  - B-004: CLI package (`mi data ingest`) deferred to dedicated task
+- Ended at: Phase 2, Task 2.1 (report generator scaffold)
+- Next action: Build packages/report-generator — brand, charts, Jinja2 templates, LLM narrative
