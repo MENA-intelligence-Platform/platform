@@ -1,7 +1,7 @@
 {
-  "version": "0.3.0",
-  "current_phase": "phase_3_api",
-  "current_task": "task_3.1_scaffold_api",
+  "version": "0.4.0",
+  "current_phase": "phase_4_web",
+  "current_task": "task_4.1_scaffold_nextjs",
   "completed_tasks": [
     "task_0.1_init_git_local",
     "task_0.2_create_state_files",
@@ -37,11 +37,11 @@
   ],
   "blockers": [
     {
-      "id": "B-001",
-      "task": "task_0.1_push_to_github",
-      "description": "gh CLI not authenticated",
-      "what_you_need": "Operator runs: gh auth login",
-      "workaround_used": "All work committed locally. 3 commits, tags v0.1.0/v0.2.0/v0.3.0."
+      "id": "B-010",
+      "task": "github_setup_project_board",
+      "description": "gh CLI missing 'project' scope — project board not created",
+      "what_you_need": "Run: gh auth refresh -h github.com -s project,read:project (interactive)",
+      "workaround_used": "All other GitHub setup complete. Project board is optional — can create manually at github.com/orgs/MENA-intelligence-Platform/projects/new"
     },
     {
       "id": "B-004",
@@ -86,7 +86,7 @@
       "workaround_used": "Template + engine complete. Illustrative generation blocked on data access. Marked in BUILD_MANIFEST as acceptable."
     }
   ],
-  "last_session_ended": "2026-04-30T01:00:00Z",
-  "next_action": "Scaffold packages/api — FastAPI + arq, auth middleware, endpoints, Stripe webhook, Resend",
+  "last_session_ended": "2026-04-30T10:05:00Z",
+  "next_action": "Scaffold packages/web — Next.js 14 App Router, Tailwind, shadcn/ui, landing page, Stripe checkout, dashboard",
   "credits_warning": false
 }
