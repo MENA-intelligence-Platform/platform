@@ -1,0 +1,183 @@
+schema_version: 1
+# NOTE: sequences.yaml is under commercial license — not MIT.
+# Do not redistribute. Outbound sends go via Instantly/Apollo export,
+# not direct SMTP from this app (to protect deliverability reputation).
+
+sequences:
+
+  default:
+    name: Default 3-touch outbound
+    description: General cold outreach to market-entry, strategy, and PE teams in MENA-adjacent orgs
+    target_criteria:
+      titles:
+        - Market Entry Manager
+        - Strategy Director
+        - VP Strategy
+        - Head of Market Intelligence
+        - Investment Analyst
+        - Portfolio Manager
+        - Country Manager
+        - Business Development Manager
+        - Research Director
+      sectors:
+        - Private Equity
+        - Management Consulting
+        - FMCG
+        - Financial Services
+        - Retail
+        - Logistics
+        - Telecom
+        - Development Finance
+      geography_of_focus:
+        - Tunisia
+        - Morocco
+        - Egypt
+        - Jordan
+        - MENA
+        - North Africa
+    touches:
+      - step: 1
+        day: 0
+        template: direct
+        subject: "Tunisia consumer data — 68-page report, instant download"
+        send_condition: always
+        personalization_fields:
+          - firstName
+          - company
+          - country
+          - senderName
+      - step: 2
+        day: 4
+        template: pain_point
+        subject: "The Tunisia market data problem (and a $799 fix)"
+        send_condition: no_reply_to_step_1
+        personalization_fields:
+          - firstName
+          - company
+          - sector
+          - sectorKeyword
+          - senderName
+      - step: 3
+        day: 10
+        template: peer_credibility
+        subject: "Last note — MENA market data for {{company}}"
+        send_condition: no_reply_to_step_1_or_2
+        personalization_fields:
+          - firstName
+          - company
+          - peerCompany
+          - peerIndustry
+          - reportTitle
+          - reportSlug
+          - benefitOne
+          - benefitTwo
+          - benefitThree
+          - senderName
+
+  pe_focused:
+    name: Private equity & development finance
+    description: For PE firms, DFIs, and impact investors evaluating MENA portfolio companies
+    target_criteria:
+      titles:
+        - Investment Analyst
+        - Investment Manager
+        - Portfolio Associate
+        - ESG Analyst
+        - Due Diligence Analyst
+        - Fund Manager
+      sectors:
+        - Private Equity
+        - Venture Capital
+        - Development Finance Institution
+        - Impact Investing
+    touches:
+      - step: 1
+        day: 0
+        template: pain_point
+        subject: "MENA market data for due diligence — $799 vs $40k"
+        send_condition: always
+        personalization_fields:
+          - firstName
+          - company
+          - sector
+          - sectorKeyword: "market sizing"
+          - senderName
+      - step: 2
+        day: 5
+        template: peer_credibility
+        subject: "How analysts are using Tunisia microdata in models"
+        send_condition: no_reply_to_step_1
+        personalization_fields:
+          - firstName
+          - company
+          - peerIndustry: "investment"
+          - reportSlug: "tunisia-consumer-spending-2022"
+          - senderName
+
+  consultant_focused:
+    name: Management consulting + advisory
+    description: Strategy consultants building MENA market entry cases for clients
+    target_criteria:
+      titles:
+        - Consultant
+        - Senior Consultant
+        - Manager
+        - Engagement Manager
+        - Principal
+        - Associate Principal
+      sectors:
+        - Management Consulting
+        - Strategy Advisory
+        - Economic Consulting
+    touches:
+      - step: 1
+        day: 0
+        template: direct
+        subject: "Ready-to-use Tunisia/Morocco market data — $799"
+        send_condition: always
+        personalization_fields:
+          - firstName
+          - company
+          - country: "North Africa"
+          - senderName
+      - step: 2
+        day: 6
+        template: pain_point
+        subject: "Client asks for MENA data — don't spend 3 weeks on it"
+        send_condition: no_reply_to_step_1
+        personalization_fields:
+          - firstName
+          - company
+          - sector: "consulting"
+          - sectorKeyword: "client deliverables"
+          - senderName
+
+reply_handling:
+  positive_signal_keywords:
+    - "interested"
+    - "sounds good"
+    - "tell me more"
+    - "can you send"
+    - "how does"
+    - "pricing"
+    - "sample"
+    - "download"
+  negative_signal_keywords:
+    - "not interested"
+    - "unsubscribe"
+    - "remove me"
+    - "do not contact"
+    - "wrong person"
+  positive_action: pause_sequence_flag_for_followup
+  negative_action: unsubscribe_permanently
+
+send_settings:
+  platform: instantly  # or apollo — these sequences are exported, not sent directly
+  daily_limit_per_sender: 50
+  send_window_utc:
+    start: "07:00"
+    end: "10:00"
+  timezone_target: "Africa/Tunis"  # deliver in prospect morning
+  track_opens: true
+  track_clicks: true
+  unsubscribe_link: required

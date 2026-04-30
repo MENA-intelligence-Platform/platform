@@ -1,5 +1,51 @@
 # Build Log — Maghreb Insights Platform
 
+## Session 2026-04-30 18:00 (Phase 6 Production Hardening → v1.0.0)
+- Sentry: packages/api/sentry.py (FastAPI+SQLAlchemy+arq integrations), packages/web/src/lib/sentry.ts (dynamic require, no build dep), sentry.client/server.config.ts
+- Plausible Analytics: conditional script tag in layout.tsx via NEXT_PUBLIC_PLAUSIBLE_DOMAIN
+- Postgres backup: infra/scripts/backup_postgres.sh (daily → R2, 30-day retention, pruning), restore_postgres.sh
+- k6 load tests: smoke.js (3 VUs, p95 < 500ms), load.js (ramp to 100 VUs, p95 catalog < 2s, preview < 5s, error rate < 1%)
+- Legal pages: /terms (ToS), /privacy (Privacy Policy, GDPR), /methodology (data sources, disclosure control, reproducibility)
+- LAUNCH.md: full pre-launch checklist (infra, payments, email, auth, SEO, monitoring, legal, security, rollback plan)
+- CONTRIBUTING.md: final pass with adapter guide, PR checklist
+- README.md: final pass — badges, report catalog table, quickstart commands, full stack table, architecture layout
+- sales/templates/hn_post.md: Show HN launch post
+- Fixed: @sentry/nextjs type resolution (dynamic require pattern, no static import)
+- All quality gates: 18 web tests ✓, 25 CLI tests ✓, tsc clean ✓
+- BUILD_STATE.json → v1.0.0 (phase: shipped), CHANGELOG.md updated
+- Remaining manual actions: LAUNCH.md checklist (secrets, domain, Stripe live mode, Resend DNS, Sentry DSN, Plausible domain)
+
+## Session 2026-04-30 11:00 (Phase 5 Sales Infrastructure)
+- Resumed Phase 5 from prior session (sequences.yaml half-built)
+- Created all 6 email templates in sales/templates/: direct, pain_point, peer_credibility, purchase_confirmation, sample_delivery, subscription_welcome
+- Built sales/sequences.yaml — 3 sequences (default, pe_focused, consultant_focused), 3-touch cadence D0/D4/D10
+- Created sales/leads.csv.example with 20 representative leads
+- Scaffolded packages/cli — full mi CLI with data, report, and sales command groups
+- mi sales send: renders personalized sequence emails from CSV, dry-run default
+- mi sales sample: dispatches watermarked sample PDF via Resend
+- mi report generate/publish: calls report-generator + R2 upload
+- mi data ingest/list: adapter dispatch + registry display
+- Wired Resend into packages/api email.py module
+- Updated webhooks.py: checkout.session.completed → send_purchase_confirmation, customer.subscription.created → send_subscription_welcome
+- Fixed: hatchling wheel packages path, deprecated tool.uv.dev-dependencies → dependency-groups
+- 25 CLI tests passing, 60.24% coverage (gate: 60%)
+- BUILD_STATE.json → v0.6.0, CHANGELOG.md updated
+- Next: Phase 6 production hardening
+
+## Session 2026-04-29 10:00 (Phase 4 Web, continued)
+- Resumed Phase 4 from prior session (button.tsx + card.tsx complete, pnpm install pending)
+- Created UI components: badge.tsx, input.tsx, separator.tsx
+- Created brand components: PriceTag, ReportCard, SamplePreview, NavBar, Footer
+- Built `src/lib/catalog.ts` — 6-report static catalog
+- Built all pages: / (landing), /reports (catalog), /reports/[slug] (detail), /login, /dashboard, /admin, /insights
+- Built API routes: /api/checkout (Stripe), /api/leads (proxy), /api/auth/magic-link (Supabase), /api/reports/[slug]/preview (proxy)
+- Added sitemap.ts and robots.ts
+- Migrated fonts from Google Fonts import to next/font/google CSS variables
+- Ran `pnpm install` — all dependencies installed
+- 18 vitest tests passing, tsc --noEmit clean
+- BUILD_STATE.json → v0.5.0, CHANGELOG.md updated
+- Next: Phase 5 (email templates, sales sequences)
+
 ## Session 2026-04-29 23:00
 - Started at: Phase 0, Task 0.1 (init git repo)
 - Completed:

@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
-  "current_phase": "phase_4_web",
-  "current_task": "task_4.1_scaffold_nextjs",
+  "version": "1.0.0",
+  "current_phase": "shipped",
+  "current_task": "post_launch_monitoring",
   "completed_tasks": [
     "task_0.1_init_git_local",
     "task_0.2_create_state_files",
@@ -33,7 +33,38 @@
     "task_2.8_llm_narrative_module",
     "task_2.9_deterministic_pdf",
     "task_2.15_tests_73pct_coverage",
-    "task_2.16_tag_v0.3.0"
+    "task_2.16_tag_v0.3.0",
+    "task_3.x_api_package",
+    "task_3.x_tag_v0.4.0",
+    "task_4.1_scaffold_nextjs",
+    "task_4.2_design_system_components",
+    "task_4.3_landing_page",
+    "task_4.4_reports_catalog",
+    "task_4.5_report_detail_stripe_checkout",
+    "task_4.6_login_magic_links",
+    "task_4.7_dashboard",
+    "task_4.8_admin_panel",
+    "task_4.9_insights_blog_placeholder",
+    "task_4.10_seo_sitemap_robots",
+    "task_4.11_web_tests_18_passing",
+    "task_4.12_plausible_analytics",
+    "task_4.12_tag_v0.5.0",
+    "task_5.1_email_templates",
+    "task_5.2_sequences_yaml",
+    "task_5.3_leads_csv_example",
+    "task_5.4_cli_sales_send",
+    "task_5.5_cli_sales_sample_dispatch",
+    "task_5.6_resend_api_wiring",
+    "task_5.7_cli_package_scaffold",
+    "task_5.8_tag_v0.6.0",
+    "task_6.1_sentry_api_and_web",
+    "task_6.2_postgres_backup_restore_scripts",
+    "task_6.6_legal_pages_terms_privacy_methodology",
+    "task_6.7_k6_load_tests",
+    "task_6.8_readme_final_pass",
+    "task_6.8_contributing_guide",
+    "task_6.9_launch_md",
+    "task_6.10_tag_v1.0.0"
   ],
   "blockers": [
     {
@@ -41,52 +72,33 @@
       "task": "github_setup_project_board",
       "description": "gh CLI missing 'project' scope — project board not created",
       "what_you_need": "Run: gh auth refresh -h github.com -s project,read:project (interactive)",
-      "workaround_used": "All other GitHub setup complete. Project board is optional — can create manually at github.com/orgs/MENA-intelligence-Platform/projects/new"
-    },
-    {
-      "id": "B-004",
-      "task": "task_1.8_manual_ingest_cli",
-      "description": "CLI package not yet scaffolded",
-      "what_you_need": "packages/cli scaffold",
-      "workaround_used": "Deferred — will build after API phase"
-    },
-    {
-      "id": "B-005",
-      "task": "task_2.10_source_trail",
-      "description": "Source trail (source_id on every chart/number) not yet wired — templates have captions but no auto-collected source list",
-      "what_you_need": "A context-builder function that collects source_ids from the indicator data used",
-      "workaround_used": "Manual source list passed in template context for now"
-    },
-    {
-      "id": "B-006",
-      "task": "task_2.11_sample_variant",
-      "description": "8-page cap on sample mode not yet enforced (watermark works, page cap needs WeasyPrint hook)",
-      "what_you_need": "WeasyPrint page-limit hook or post-processing",
-      "workaround_used": "Watermark + CTA banner present; page cap deferred"
-    },
-    {
-      "id": "B-007",
-      "task": "task_2.12_cli_generate",
-      "description": "mi report generate CLI command not yet implemented",
-      "what_you_need": "packages/cli scaffold",
-      "workaround_used": "Can call render_pdf() directly from Python"
-    },
-    {
-      "id": "B-008",
-      "task": "task_2.13_r2_uploader",
-      "description": "R2 upload not yet implemented",
-      "what_you_need": "ANTHROPIC_API_KEY + R2 credentials",
-      "workaround_used": "Deferred to API phase task 3.x"
+      "workaround_used": "All other GitHub setup complete. Create manually at github.com/orgs/MENA-intelligence-Platform/projects/new"
     },
     {
       "id": "B-009",
       "task": "task_2.14_first_real_deliverable",
       "description": "Real Tunisia HBS data not yet accessible (NADA registration required)",
       "what_you_need": "NADA_API_KEY + approved access to TUN_2021_HBS",
-      "workaround_used": "Template + engine complete. Illustrative generation blocked on data access. Marked in BUILD_MANIFEST as acceptable."
+      "workaround_used": "Templates complete. Illustrative generation blocked on data access."
     }
   ],
-  "last_session_ended": "2026-04-30T10:05:00Z",
-  "next_action": "Scaffold packages/web — Next.js 14 App Router, Tailwind, shadcn/ui, landing page, Stripe checkout, dashboard",
+  "launch_checklist": "LAUNCH.md",
+  "manual_actions_required": [
+    "Set all secrets listed in .env.example in Railway/Vercel",
+    "Register maghrebinsights.co domain",
+    "Create Supabase project and run alembic upgrade head",
+    "Create Stripe products matching catalog.yaml prices",
+    "Register Stripe webhook endpoint",
+    "Verify Resend sending domain (SPF/DKIM/DMARC)",
+    "Create Cloudflare R2 bucket",
+    "Create Sentry projects (web + api) and set DSN env vars",
+    "Add Plausible domain and set NEXT_PUBLIC_PLAUSIBLE_DOMAIN",
+    "Schedule backup cron: infra/scripts/backup_postgres.sh",
+    "Run k6 smoke test against staging before go-live",
+    "Flip GitHub repo public",
+    "Post Show HN (template in sales/templates/hn_post.md)"
+  ],
+  "last_session_ended": "2026-04-30T18:10:00Z",
+  "next_action": "Operator completes LAUNCH.md checklist, sets secrets, deploys to Vercel+Railway, goes live.",
   "credits_warning": false
 }

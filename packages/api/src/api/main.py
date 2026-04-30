@@ -14,6 +14,9 @@ from slowapi.util import get_remote_address
 
 from .config import get_settings
 from .routers import leads, reports, webhooks
+from .sentry import init_sentry
+
+init_sentry()
 
 log = structlog.get_logger()
 

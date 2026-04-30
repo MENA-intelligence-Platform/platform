@@ -1,0 +1,21 @@
+company,firstName,lastName,email,title,country,sector,tier,source,reportSlug,sectorKeyword,notes
+Abraaj Group,Sara,Al-Khatib,s.alkhatib@example.com,Investment Manager,UAE,Private Equity,A,linkedin,tunisia-consumer-spending-2022,portfolio consumer exposure,PE firm with 3 MENA portfolio cos
+Bain & Company,Marc,Fontaine,m.fontaine@example.com,Manager,France,Management Consulting,A,conference,tunisia-consumer-spending-2022,client deliverables,Runs MENA market entry practice
+McKinsey & Company,Leila,Benali,l.benali@example.com,Engagement Manager,Morocco,Management Consulting,A,linkedin,morocco-consumer-spending-2022,client deliverables,North Africa practice lead
+Proparco,Jean,Dupont,j.dupont@example.com,Investment Officer,France,Development Finance Institution,B,referral,tunisia-labor-market-2023,SME employment data,DFI focused on FSS
+Carrefour MENA,Ahmed,Khalil,a.khalil@example.com,Head of Market Intelligence,Egypt,Retail,A,conference,egypt-labor-market-2023,retail labor costs,Planning Egypt expansion
+Orange MENA,Fatima,Zahra,f.zahra@example.com,Strategy Director,Morocco,Telecom,A,cold_outreach,morocco-consumer-spending-2022,digital services penetration,Evaluating fintech play
+Jumia,David,Osei,d.osei@example.com,Country Manager Tunisia,Tunisia,E-commerce,A,linkedin,tunisia-consumer-spending-2022,online spending share,Wants consumer TAM for TN
+AfricInvest,Karim,Mansour,k.mansour@example.com,Principal,Tunisia,Private Equity,A,referral,tunisia-consumer-spending-2022,household income growth,Series B investor in MENA
+IFC,Nour,Hassan,n.hassan@example.com,Operations Officer,Egypt,Development Finance Institution,B,cold_outreach,egypt-labor-market-2023,employment formalization,IFC MENA financial inclusion team
+Delivery Hero,Sophia,Weber,s.weber@example.com,Market Research Manager,Germany,Food Delivery,B,conference,tunisia-consumer-spending-2022,food spend by income decile,Evaluating TN + MA markets
+Société Générale Maroc,Youssef,Bennani,y.bennani@example.com,Head of Retail Strategy,Morocco,Financial Services,A,cold_outreach,morocco-consumer-spending-2022,banking access penetration,Retail expansion planning
+Rocket Internet,Lars,Hoffmann,l.hoffmann@example.com,Investment Analyst,Germany,Venture Capital,B,linkedin,tunisia-digital-financial-inclusion-2023,fintech opportunity sizing,Looking at MENA fintech
+EY Strategy,Amira,Trabelsi,a.trabelsi@example.com,Senior Consultant,Tunisia,Management Consulting,A,referral,tunisia-consumer-spending-2022,client deliverables,Local EY office MENA practice
+Danone MENA,Pierre,Laurent,p.laurent@example.com,VP Strategy & Insights,UAE,FMCG,A,conference,tunisia-consumer-spending-2022,food spending patterns,Annual category review prep
+Sagaci Research,Tunde,Adeyemi,t.adeyemi@example.com,Research Director,Nigeria,Market Research,B,linkedin,tunisia-consumer-spending-2022,consumer panel data comparison,Competitor — potential data partnership
+FMO Netherlands,Elena,Ivanova,e.ivanova@example.com,Portfolio Manager,Netherlands,Development Finance Institution,B,cold_outreach,jordan-financial-inclusion-2022,SME credit access,Jordan portfolio review
+Nestlé MENA,Rania,Aziz,r.aziz@example.com,Business Intelligence Manager,UAE,FMCG,A,linkedin,egypt-labor-market-2023,labor cost modeling,Egypt manufacturing cost study
+Temasek Holdings,Wei,Chen,w.chen@example.com,Investment Analyst,Singapore,Private Equity,B,conference,morocco-consumer-spending-2022,middle class growth,MENA consumer thesis
+Ooredoo,Mohammed,Al-Rashid,m.alrashid@example.com,Director of Strategy,Qatar,Telecom,A,referral,tunisia-digital-financial-inclusion-2023,mobile money opportunity,Evaluating mobile payments JV
+Sequoia Capital,Priya,Sharma,p.sharma@example.com,Associate,USA,Venture Capital,B,linkedin,tunisia-digital-financial-inclusion-2023,fintech market size,MENA fintech portfolio thesis
